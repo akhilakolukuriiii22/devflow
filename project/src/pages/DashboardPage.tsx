@@ -18,7 +18,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { seedDemoData } from '../lib/demoData';
-
+import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 interface DashboardData {
   projects: (Project & { member_count: number; task_count: number })[];
   tasks: Task[];
@@ -195,6 +195,16 @@ export default function DashboardPage({ onNavigate }: { onNavigate: (page: Page)
                       className={`h-full rounded-full ${meta.bar} transition-all duration-700 ease-out`}
                       style={{ width: `${pct}%` }}
                     />
+                    <div className="mt-6 h-64">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie data={[{name:'To Do',value:statusCounts.todo||0},{name:'In Progress',value:statusCounts.in_progress||0},{name:'In Review',value:statusCounts.review||0},{name:'Done',value:statusCounts.done||0}]} cx="50%" cy="50%" outerRadius={80} dataKey="value">
+                            <Cell fill="#3b82f6"/><Cell fill="#f59e0b"/><Cell fill="#8b5cf6"/><Cell fill="#10b981"/>
+                          </Pie>
+                          <Tooltip/><Legend/>
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
                   </div>
                 </div>
               );
